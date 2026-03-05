@@ -24,14 +24,14 @@ func ConnectDB() {
 		os.Getenv("DB_PORT"),
 	)
 
-	// Cấu hình GORM Logger (hiển thị SQL trong console khi phát triển)
+	// Cấu hình GORM Logger
 	newLogger := logger.New(
 		log.New(os.Stdout, "\r\n", log.LstdFlags),
 		logger.Config{
-			SlowThreshold:             time.Second, // Cảnh báo SQL chạy chậm hơn 1s
-			LogLevel:                  logger.Info, // Mức độ log
+			SlowThreshold:             time.Second,
+			LogLevel:                  logger.Silent, // Tắt log SQL
 			IgnoreRecordNotFoundError: true,
-			Colorful:                  true,
+			Colorful:                  false,
 		},
 	)
 
@@ -40,11 +40,11 @@ func ConnectDB() {
 		Logger: newLogger,
 	})
 
-	fmt.Println(os.Getenv("DB_HOST"))
-	fmt.Println(os.Getenv("DB_USER"))
-	fmt.Println(os.Getenv("DB_PASSWORD"))
-	fmt.Println(os.Getenv("DB_NAME"))
-	fmt.Println(os.Getenv("DB_PORT"))
+	// fmt.Println(os.Getenv("DB_HOST"))
+	// fmt.Println(os.Getenv("DB_USER"))
+	// fmt.Println(os.Getenv("DB_PASSWORD"))
+	// fmt.Println(os.Getenv("DB_NAME"))
+	// fmt.Println(os.Getenv("DB_PORT"))
 
 	if err != nil {
 		log.Fatal("Failed to connect to database: ", err)
@@ -63,5 +63,5 @@ func ConnectDB() {
 	// SetConnMaxLifetime: Thời gian tối đa của một kết nối trước khi bị đóng
 	sqlDB.SetConnMaxLifetime(time.Hour)
 
-	fmt.Println("✅ Database connection established")
+	fmt.Println("Database connection established")
 }
